@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Raynabel | Feliz Cumpleaños ✨</title>
+    <style>
+        /* =========================================================
+           VARIABLES Y ESTILOS BASE (100% CSS PURO, SIN CDNs)
+           ========================================================= */
+        :root {
+            --pastel-yellow: #fff4b8;
+            --pastel-stripe: #fef9dc;
+            --pastel-lilac: #cbb4e8;
+            --pastel-lilac-deep: #9c79c7;
+            --wine-red: #8c2d3f;
+            --night-deep: #070b1a;
+            --night-mid: #161f42;
+            --font-rounded: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+            --font-hand: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            font-family: var(--font-rounded);
+            background-color: var(--night-deep);
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================================
+           PANTALLA 1: BLOQUEO ESTILO SCRAPBOOK DIVIDIDO
+           ========================================================= */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            min-height: 100vh;
+            overflow-y: auto;
+            opacity: 1;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        #lock-screen.fade-out {
+            opacity: 0;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+
+        /* Lado izquierdo: rayas amarillas pastel */
+        .lock-left {
+            position: relative;
+            flex: 1;
+            min-height: 100vh;
+            background-color: var(--pastel-yellow);
+            background-image: repeating-linear-gradient(
+                90deg,
+                var(--pastel-yellow),
+                var(--pastel-yellow) 24px,
+                var(--pastel-stripe) 24px,
+                var(--pastel-stripe) 48px
+            );
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+            overflow: hidden;
+        }
+
+        /* Lado derecho: morado lila suave */
+        .lock-right {
+            position: relative;
+            flex: 1;
+            min-height: 100vh;
+            background-color: #c5ace8;
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(255,255,255,0.34) 0%, transparent 45%),
+                radial-gradient(circle at 82% 76%, rgba(110,75,165,0.28) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 42%, rgba(105,70,155,0.18) 70%, rgba(255,255,255,0.15) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+            overflow: hidden;
+        }
+
+        /* Estrellitas decorativas flotantes */
+        .deco-star {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            animation: floatStar 4.2s ease-in-out infinite;
+        }
+        .deco-star.delay {
+            animation-delay: 1.4s;
+            animation-duration: 5s;
+        }
+        @keyframes floatStar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(10deg); }
+        }
+
+        /* Stickers del lado izquierdo */
+        .sticker-top {
+            background: #ffffff;
+            color: #6c46a3;
+            padding: 8px 20px;
+            border-radius: 999px;
+            border: 2px solid var(--pastel-lilac);
+            box-shadow: 0 6px 14px rgba(108, 70, 163, 0.16);
+            font-weight: 700;
+            font-size: 1rem;
+            transform: rotate(-2deg);
+            margin-bottom: 18px;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .sticker-bottom {
+            background: rgba(255, 255, 255, 0.94);
+            color: #555;
+            padding: 7px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #fde68a;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            font-weight: 600;
+            font-size: 0.85rem;
+            transform: rotate(2deg);
+            margin-top: 18px;
+            z-index: 2;
+            text-align: center;
+        }
+
+        /* Marco festoneado lila */
+        .scalloped-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        .scalloped-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 14px 24px rgba(108, 70, 163, 0.25));
+        }
+        .scalloped-inner {
+            position: relative;
+            z-index: 3;
+            width: 72%;
+            height: 72%;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #f7f1ff;
+            box-shadow: inset 0 4px 12px rgba(108, 70, 163, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+        }
+        .scalloped-inner h2 {
+            margin: 6px 0 8px;
+            font-size: 1.25rem;
+            line-height: 1.25;
+            color: #6c46a3;
+        }
+        .date-pill {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1.5px solid #fcd34d;
+            border-radius: 999px;
+            padding: 3px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* Teclado numérico */
+        .keypad-panel {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+        .keypad-title {
+            margin: 0 0 4px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(74, 42, 118, 0.25);
+            text-align: center;
+        }
+        .keypad-subtitle {
+            margin: 0 0 18px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 600;
+        }
+
+        #pin-display {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .pin-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #ffffff;
+            box-shadow: 0 6px 12px rgba(74, 42, 118, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--wine-red);
+        }
+
+        #pin-feedback {
+            height: 24px;
+            margin-bottom: 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 68px);
+            gap: 14px;
+            justify-content: center;
+        }
+        .keypad-btn {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: none;
+            background: #ffffff;
+            color: var(--wine-red);
+            font-family: var(--font-rounded);
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #d5c2ec, 0 8px 16px rgba(68, 39, 107, 0.22);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .keypad-btn:hover {
+            background: #fff9fb;
+            transform: translateY(-2px);
+        }
+        .keypad-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #d5c2ec, 0 4px 8px rgba(68, 39, 107, 0.18);
+        }
+        .keypad-btn.sym {
+            font-size: 1.3rem;
+            color: #6c46a3;
+        }
+
+        .pin-hint {
+            margin-top: 22px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 55% { transform: translateX(-10px); }
+            35%, 75% { transform: translateX(10px); }
+            90% { transform: translateX(-4px); }
+        }
+        .shake {
+            animation: shake 0.45s ease both;
+        }
+
+        /* =========================================================
+           PANTALLA 2: MURO DE RECUERDOS ESTELAR
+           ========================================================= */
+        #main-content {
+            display: none;
+            opacity: 1;
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at top, #1f2b5a 0%, #0d1430 50%, #060916 100%);
+            padding-bottom: 72px;
+            overflow: hidden;
+        }
+
+        /* Fondo de estrellas titilantes en CSS puro */
+        .stars-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 10% 18%, #ffffff 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 24% 62%, #fef08a 50%, transparent 100%),
+                radial-gradient(2px 2px at 38% 12%, #ffffff 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 52% 44%, #f9a8d4 50%, transparent 100%),
+                radial-gradient(2px 2px at 66% 24%, #ffffff 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 78% 72%, #bae6fd 50%, transparent 100%),
+                radial-gradient(2px 2px at 90% 34%, #ffffff 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 16% 84%, #ffffff 50%, transparent 100%),
+                radial-gradient(2px 2px at 44% 88%, #fef08a 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 84% 14%, #ffffff 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 32% 36%, #e9d5ff 50%, transparent 100%),
+                radial-gradient(2px 2px at 72% 56%, #ffffff 50%, transparent 100%);
+            background-size: 420px 420px;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.55; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 20px 0;
+        }
+
+        /* Botón volver a bloquear */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 16px;
+        }
+        .lock-again-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #f3e8ff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-family: var(--font-rounded);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+        .lock-again-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+
+        /* Encabezado */
+        .hero {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 32px;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 999px;
+            background: rgba(203, 180, 232, 0.16);
+            border: 1px solid rgba(203, 180, 232, 0.45);
+            color: #e9d5ff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            font-weight: 800;
+            background: linear-gradient(90deg, #fde68a, #f9a8d4, #cbb4e8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            margin: 0;
+            color: #e2e8f0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Reproductor estilo Cassette */
+        .cassette-card {
+            max-width: 500px;
+            margin: 0 auto 48px;
+            background: linear-gradient(135deg, #fffdf7 0%, #f5eeff 100%);
+            color: #2d1f47;
+            border-radius: 22px;
+            padding: 16px 18px 14px;
+            border: 3px solid var(--pastel-lilac);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38), 0 0 22px rgba(203, 180, 232, 0.28);
+        }
+        .cassette-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .side-pill {
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        #audio-status {
+            color: #b45309;
+            text-align: right;
+        }
+        .cassette-body {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .cassette-window {
+            flex-shrink: 0;
+            width: 102px;
+            height: 58px;
+            border-radius: 12px;
+            background: #231936;
+            border: 3px solid #cbb4e8;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 8px;
+        }
+        .reel {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid #fef08a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #ffffff 28%, transparent 30%);
+        }
+        .reel::after {
+            content: "";
+            width: 100%;
+            height: 2px;
+            background: rgba(254, 240, 138, 0.8);
+            display: block;
+        }
+        .reel.right {
+            border-color: #f9a8d4;
+        }
+        .reel.right::after {
+            background: rgba(249, 168, 212, 0.8);
+        }
+        .reel.spinning {
+            animation: spinReel 2.8s linear infinite;
+        }
+        @keyframes spinReel {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .track-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .track-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #1e1b4b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .track-artist {
+            font-size: 0.78rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            border-radius: 999px;
+            transition: width 0.1s linear;
+        }
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: #6b7280;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+        .play-btn {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #c084fc, #ec4899);
+            color: #ffffff;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 14px rgba(192, 132, 252, 0.45);
+            transition: transform 0.15s ease;
+        }
+        .play-btn:hover {
+            transform: scale(1.07);
+        }
+        .cassette-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #d8b4fe;
+            font-size: 0.75rem;
+            color: #5b21b6;
+        }
+        .upload-label {
+            color: #7c3aed;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .upload-label:hover {
+            color: #5b21b6;
+        }
+
+        /* Galería Polaroid (Grid 2-3 columnas responsive) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 38px 26px;
+            justify-items: center;
+            margin-bottom: 56px;
+        }
+        .polaroid {
+            position: relative;
+            width: 100%;
+            max-width: 295px;
+            background: #ffffff;
+            padding: 14px 14px 20px;
+            border-radius: 6px;
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .polaroid.rot-l { transform: rotate(-2deg); }
+        .polaroid.rot-r { transform: rotate(2deg); }
+        .polaroid.rot-s { transform: rotate(-1deg); }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 15;
+            box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55), 0 0 20px rgba(203, 180, 232, 0.35);
+        }
+        .polaroid.center-last {
+            grid-column: 2;
+        }
+
+        .washi {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 84px;
+            height: 22px;
+            background: rgba(255, 244, 184, 0.85);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+            z-index: 5;
+        }
+        .washi.lilac { background: rgba(203, 180, 232, 0.84); transform: translateX(-50%) rotate(2deg); }
+        .washi.pink  { background: rgba(251, 207, 232, 0.86); }
+        .washi.sky   { background: rgba(186, 230, 253, 0.86); transform: translateX(-50%) rotate(3deg); }
+        .washi.mint  { background: rgba(187, 247, 208, 0.84); transform: translateX(-50%) rotate(-3deg); }
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 3px;
+            background: linear-gradient(135deg, #fce7f3, #ede9fe, #fef3c7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-fallback {
+            display: none;
+            position: absolute;
+            inset: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            color: #6d28d9;
+        }
+        .photo-fallback .emoji {
+            font-size: 2.3rem;
+            margin-bottom: 6px;
+        }
+        .photo-fallback .fname {
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+        .photo-fallback .fhint {
+            font-size: 0.74rem;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+        .polaroid-caption {
+            margin: 14px 0 0;
+            font-family: var(--font-hand);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #334155;
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        /* Botón de la carta */
+        .letter-cta-wrap {
+            text-align: center;
+        }
+        .letter-cta-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 16px 34px;
+            background: linear-gradient(90deg, #cbb4e8, #f9a8d4, #fde68a);
+            color: #2b1d42;
+            font-family: var(--font-rounded);
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 0 26px rgba(203, 180, 232, 0.45);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .letter-cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 34px rgba(249, 168, 212, 0.55);
+        }
+
+        /* Modal de la carta */
+        #letter-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(6, 9, 22, 0.76);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            max-height: 86vh;
+            overflow-y: auto;
+            background: #fffdf7;
+            color: #334155;
+            border-radius: 26px;
+            border: 4px solid var(--pastel-lilac);
+            padding: 28px 26px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: #ede9fe;
+            color: #6d28d9;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .modal-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .modal-header h2 {
+            margin: 6px 0 0;
+            color: #6c46a3;
+            font-size: 1.55rem;
+        }
+        .modal-body p {
+            margin: 0 0 14px;
+            font-size: 0.96rem;
+            line-height: 1.65;
+        }
+        .modal-sign {
+            font-family: var(--font-hand);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--wine-red);
+            text-align: right;
+            margin-top: 10px;
+        }
+        .modal-footer {
+            text-align: center;
+            margin-top: 18px;
+        }
+        .modal-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 24px;
+            background: var(--pastel-lilac);
+            color: #2b1d42;
+            font-family: var(--font-rounded);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Lluvia de confeti/estrellas en divs animados (sin bloquear DOM) */
+        #confetti-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 55;
+            overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute;
+            top: -20px;
+            border-radius: 2px;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            to {
+                transform: translateY(108vh) rotate(540deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsivo */
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .polaroid.center-last {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 720px) {
+            #lock-screen {
+                flex-direction: column;
+            }
+            .lock-left, .lock-right {
+                min-height: auto;
+                width: 100%;
+                padding: 28px 18px;
+            }
+            .scalloped-wrapper {
+                width: 245px;
+                height: 245px;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .cassette-body {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .track-info {
+                width: 100%;
+                text-align: center;
+            }
+        }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .lock-screen,
+  .lock-container,
+  .split-screen {
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    gap: 12px !important;
+    padding: 12px 12px calc(env(safe-area-inset-bottom) + 84px) !important;
+  }
+
+  .lock-left,
+  .lock-right,
+  .scrapbook-left,
+  .keypad-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    padding: 12px !important;
+  }
+
+  .keypad,
+  .numpad,
+  .pin-grid {
+    gap: 10px !important;
+    max-width: 280px !important;
+    margin: 0 auto !important;
+  }
+
+  .key,
+  .pin-btn,
+  .keypad button {
+    width: clamp(54px, 17vw, 68px) !important;
+    height: clamp(54px, 17vw, 68px) !important;
+    font-size: 1.25rem !important;
+  }
+
+  .polaroid-grid,
+  .gallery-grid,
+  .cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 0 8px !important;
+  }
+}    </style>
+</head>
+<body>
+
+    <!-- Capa para lluvia de confeti/estrellas -->
+    <div id="confetti-layer"></div>
+
+    <!-- =========================================================
+         1. PANTALLA DE BLOQUEO (SCRAPBOOK DIVIDIDO)
+         ========================================================= -->
+    <section id="lock-screen">
+        <!-- Lado izquierdo -->
+        <div class="lock-left">
+            <span class="deco-star" style="top:24px; left:28px; font-size:26px; color:#f59e0b;">★</span>
+            <span class="deco-star delay" style="top:54px; right:34px; font-size:20px; color:#14b8a6;">★</span>
+            <span class="deco-star" style="bottom:36px; left:36px; font-size:22px; color:#f472b6;">★</span>
+            <span class="deco-star delay" style="bottom:48px; right:28px; font-size:24px; color:#38bdf8;">★</span>
+
+            <div class="sticker-top">Para mi Reina Pepiada 👑❤️</div>
+
+            <div class="scalloped-wrapper">
+                <svg class="scalloped-svg" viewBox="0 0 200 200">
+                    <path fill="#cbb4e8" stroke="#ffffff" stroke-width="3"
+                        d="M100,12 C110,12 117,19 124,22 C132,25 141,22 148,28 C155,34 156,44 162,50 C168,56 178,58 182,66 C186,74 182,84 185,92 C188,100 194,108 192,118 C190,128 181,133 177,141 C173,149 175,159 168,165 C161,171 151,169 143,174 C135,179 131,188 122,190 C113,192 106,186 97,186 C88,186 81,192 72,190 C63,188 59,179 51,174 C43,169 33,171 26,165 C19,159 21,149 17,141 C13,133 4,128 2,118 C0,108 6,100 9,92 C12,84 8,74 12,66 C16,58 26,56 32,50 C38,44 39,34 46,28 C53,22 62,25 70,22 C77,19 84,12 100,12 Z" />
+                </svg>
+                <div class="scalloped-inner">
+                    <div style="font-size: 2.3rem; line-height: 1;">🌸</div>
+                    <h2>¡Feliz Cumpleaños<br>Raynabel!</h2>
+                    <span class="date-pill">24 / 12 ✨</span>
+                </div>
+            </div>
+
+            <div class="sticker-bottom">Un pequeño regalo hecho con amor 💌</div>
+        </div>
+
+        <!-- Lado derecho -->
+        <div class="lock-right">
+            <span class="deco-star" style="top:28px; right:32px; font-size:24px; color:rgba(255,255,255,0.85);">✦</span>
+            <span class="deco-star delay" style="bottom:32px; left:30px; font-size:20px; color:#fef08a;">★</span>
+
+            <div class="keypad-panel">
+                <h1 class="keypad-title">Enter a passcode</h1>
+                <p class="keypad-subtitle">Ingresa la clave secreta</p>
+
+                <div id="pin-display">
+                    <div class="pin-box"></div>
+                    <div class="pin-box"></div>
+                    <div class="pin-box"></div>
+                    <div class="pin-box"></div>
+                </div>
+
+                <div id="pin-feedback"></div>
+
+                <div class="keypad-grid">
+                    <button type="button" class="keypad-btn" onclick="pressDigit('1')">1</button>
+                    <button type="button" class="keypad-btn" onclick="pressDigit('2')">2</button>
+                    <button type="button" class="keypad-btn" onclick="pressDigit('3')">3</button>
+
+                    <button type="button" class="keypad-btn" onclick="pressDigit('4')">4</button>
+                    <button type="button" class="keypad-btn" onclick="pressDigit('5')">5</button>
+                    <button type="button" class="keypad-btn" onclick="pressDigit('6')">6</button>
+
+                    <button type="button" class="keypad-btn" onclick="pressDigit('7')">7</button>
+                    <button type="button" class="keypad-btn" onclick="pressDigit('8')">8</button>
+                    <button type="button" class="keypad-btn" onclick="pressDigit('9')">9</button>
+
+                    <button type="button" class="keypad-btn sym" title="Borrar un dígito" onclick="backspacePin()">*</button>
+                    <button type="button" class="keypad-btn" onclick="pressDigit('0')">0</button>
+                    <button type="button" class="keypad-btn sym" title="Limpiar todo" onclick="clearPin()">#</button>
+                </div>
+
+                <div class="pin-hint">Pista: Nuestra fecha especial (aniversario) 🔐</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. CONTENIDO PRINCIPAL (MURO DE RECUERDOS ESTELAR)
+         ========================================================= -->
+    <main id="main-content">
+        <div class="stars-layer"></div>
+
+        <div class="container">
+            <div class="top-bar">
+                <button type="button" class="lock-again-btn" onclick="lockAgain()">🔒 Volver a bloquear</button>
+            </div>
+
+            <header class="hero">
+                <div class="hero-badge">✨ NUESTRO RINCÓN ESTELAR ✨</div>
+                <h1>Feliz Cumpleaños, Raynabel 💖</h1>
+                <p>
+                    Celebrando tu día este <strong>24 de diciembre</strong> y nuestro universo desde el <strong>21 de marzo de 2026</strong>. Gracias por iluminar cada uno de mis días.
+                </p>
+            </header>
+
+            <!-- Reproductor estilo Cassette -->
+            <section class="cassette-card" aria-label="Reproductor de música">
+                <audio id="bg-music" src="reina-pepiada.mp3" preload="metadata"></audio>
+                <div class="cassette-top">
+                    <span class="side-pill">LADO A · 2026</span>
+                    <span id="audio-status">Listo para reproducir ♪</span>
+                </div>
+
+                <div class="cassette-body">
+                    <div class="cassette-window">
+                        <div id="reel-left" class="reel"></div>
+                        <div id="reel-right" class="reel right"></div>
+                    </div>
+
+                    <div class="track-info">
+                        <div class="track-title">Reina Pepiada</div>
+                        <div class="track-artist">Álvaro Díaz - Dedicada para ti 👑</div>
+                        <div id="progress-container" class="progress-track">
+                            <div id="progress-bar"></div>
+                        </div>
+                        <div class="time-row">
+                            <span id="current-time">0:00</span>
+                            <span id="total-time">0:00</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="play-btn" onclick="toggleAudio()" title="Reproducir / Pausar">
+                        <span id="play-icon">▶</span>
+                    </button>
+                </div>
+
+                <div class="cassette-footer">
+                    <span>Archivo: <strong>reina-pepiada.mp3</strong></span>
+                    <label class="upload-label" for="local-audio-input">Cargar mi MP3 local</label>
+                    <input id="local-audio-input" type="file" accept="audio/*" style="display:none;">
+                </div>
+            </section>
+
+            <!-- Galería Polaroid (10 fotos en orden) -->
+            <section class="gallery-grid" aria-label="Galería de recuerdos">
+                <article class="polaroid rot-l">
+                    <div class="washi"></div>
+                    <div class="photo-frame">
+                        <img src="foto1.jpg" alt="Un besito en nuestra salida" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">📸</span><span class="fname">foto1.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Un besito en nuestra salida ✨</p>
+                </article>
+
+                <article class="polaroid rot-r">
+                    <div class="washi lilac"></div>
+                    <div class="photo-frame">
+                        <img src="foto2.jpg" alt="Tu sonrisa con tu Cajita Feliz" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">🍟</span><span class="fname">foto2.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Tu sonrisa con tu Cajita Feliz 🍟❤️</p>
+                </article>
+
+                <article class="polaroid rot-s">
+                    <div class="washi pink"></div>
+                    <div class="photo-frame">
+                        <img src="foto3.jpg" alt="Elegantes y combinados" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">🍷</span><span class="fname">foto3.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Elegantes y combinados 🍷🖤</p>
+                </article>
+
+                <article class="polaroid rot-r">
+                    <div class="washi"></div>
+                    <div class="photo-frame">
+                        <img src="foto4.jpg" alt="Un día de risas juntos" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">😄</span><span class="fname">foto4.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Un día de risas juntos 😄☀️</p>
+                </article>
+
+                <article class="polaroid rot-l">
+                    <div class="washi sky"></div>
+                    <div class="photo-frame">
+                        <img src="foto5.jpg" alt="Disfrutando del agua y el sol" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">🌊</span><span class="fname">foto5.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Disfrutando del agua y el sol 🌊💙</p>
+                </article>
+
+                <article class="polaroid rot-r">
+                    <div class="washi lilac"></div>
+                    <div class="photo-frame">
+                        <img src="foto6.jpg" alt="Noche de luces neón y sonrisas" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">💜</span><span class="fname">foto6.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Noche de luces neón y sonrisas 💜✨</p>
+                </article>
+
+                <article class="polaroid rot-l">
+                    <div class="washi pink"></div>
+                    <div class="photo-frame">
+                        <img src="foto7.jpg" alt="Tarde de merengadas y fresa" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">🍓</span><span class="fname">foto7.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Tarde de merengadas y fresa 🍓🥤</p>
+                </article>
+
+                <article class="polaroid rot-r">
+                    <div class="washi sky"></div>
+                    <div class="photo-frame">
+                        <img src="foto8.jpg" alt="Consentida con tu peluche Pochacco" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">🐶</span><span class="fname">foto8.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Consentida con tu peluche Pochacco 🐶💙</p>
+                </article>
+
+                <article class="polaroid rot-s">
+                    <div class="washi mint"></div>
+                    <div class="photo-frame">
+                        <img src="foto9.jpg" alt="Tarde de bolos con sus flores" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">🎳</span><span class="fname">foto9.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Tarde de bolos con sus flores 🎳🌹</p>
+                </article>
+
+                <article class="polaroid rot-r center-last">
+                    <div class="washi"></div>
+                    <div class="photo-frame">
+                        <img src="foto10.jpg" alt="Celebrando la vida y mi cumpleaños" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback"><span class="emoji">🎂</span><span class="fname">foto10.jpg</span><span class="fhint">Guarda esta foto junto a index.html</span></div>
+                    </div>
+                    <p class="polaroid-caption">Celebrando la vida y mi cumpleaños 🎂🎉</p>
+                </article>
+            </section>
+
+            <!-- Botón carta final -->
+            <div class="letter-cta-wrap">
+                <button type="button" class="letter-cta-btn" onclick="openLetter()">💌 Leer mi carta para ti</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         3. MODAL: CARTA ROMÁNTICA
+         ========================================================= -->
+    <div id="letter-modal" onclick="if(event.target === this) closeLetter();">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeLetter()" aria-label="Cerrar">✕</button>
+            <div class="modal-header">
+                <div style="font-size: 2.3rem;">💌</div>
+                <h2>Para mi Raynabel ✨</h2>
+            </div>
+            <div class="modal-body">
+                <p>
+                    ¡Feliz cumpleaños este <strong>24 de diciembre</strong>, mi Reina Pepiada! Quise regalarte este pequeño rincón lleno de estrellas para que siempre tengas un lugar donde volver a nuestros momentos favoritos.
+                </p>
+                <p>
+                    Desde nuestro <strong>21 de marzo de 2026</strong>, me has regalado risas infinitas, tardes inolvidables, abrazos que se sienten como hogar y una luz que hace todo más bonito.
+                </p>
+                <p>
+                    Deseo de corazón que hoy celebres en grande, que sigas cumpliendo todos tus sueños y que la vida nos siga regalando muchas más fotos, canciones, salidas y cumpleaños juntos.
+                </p>
+                <div class="modal-sign">Con todo mi amor, Josué ❤️</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="modal-btn" onclick="closeLetter()">Cerrar carta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         4. JAVASCRIPT PURO (TRANSICIÓN 100% SEGURA)
+         ========================================================= -->
+    <script>
+        (function () {
+            const CORRECT_PIN = '2103';
+            let currentPin = '';
+            let isChecking = false;
+
+            const pinBoxes = document.querySelectorAll('.pin-box');
+            const pinDisplay = document.getElementById('pin-display');
+            const pinFeedback = document.getElementById('pin-feedback');
+            const lockScreen = document.getElementById('lock-screen');
+            const mainContent = document.getElementById('main-content');
+            const confettiLayer = document.getElementById('confetti-layer');
+
+            function updatePinUI() {
+                for (let i = 0; i < pinBoxes.length; i++) {
+                    pinBoxes[i].textContent = currentPin[i] ? '●' : '';
+                }
+            }
+
+            window.pressDigit = function (digit) {
+                if (isChecking || currentPin.length >= 4) return;
+                currentPin += String(digit);
+                pinFeedback.textContent = '';
+                updatePinUI();
+
+                if (currentPin.length === 4) {
+                    isChecking = true;
+                    setTimeout(checkPin, 180);
+                }
+            };
+
+            // "*" borra un dígito
+            window.backspacePin = function () {
+                if (isChecking || currentPin.length === 0) return;
+                currentPin = currentPin.slice(0, -1);
+                pinFeedback.textContent = '';
+                updatePinUI();
+            };
+
+            // "#" limpia todo
+            window.clearPin = function () {
+                if (isChecking) return;
+                currentPin = '';
+                pinFeedback.textContent = '';
+                updatePinUI();
+            };
+
+            function launchConfetti() {
+                try {
+                    const colors = ['#fde047', '#f9a8d4', '#cbb4e8', '#7dd3fc', '#ffffff', '#fca5a5'];
+                    confettiLayer.innerHTML = '';
+                    for (let i = 0; i < 65; i++) {
+                        const piece = document.createElement('div');
+                        piece.className = 'confetti-piece';
+                        const size = 6 + Math.random() * 7;
+                        piece.style.width = size + 'px';
+                        piece.style.height = (size * 0.7) + 'px';
+                        piece.style.left = (Math.random() * 100) + '%';
+                        piece.style.backgroundColor = colors[i % colors.length];
+                        piece.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+                        piece.style.animationDelay = (Math.random() * 0.35) + 's';
+                        confettiLayer.appendChild(piece);
+                    }
+                    setTimeout(function () {
+                        confettiLayer.innerHTML = '';
+                    }, 3400);
+                } catch (err) {
+                    // Nunca bloquear el desbloqueo si falla la animación
+                }
+            }
+
+            function unlockNow() {
+                try {
+                    lockScreen.classList.add('fade-out');
+                    launchConfetti();
+                } catch (err) {
+                    // Continuar siempre
+                }
+                setTimeout(function () {
+                    lockScreen.style.display = 'none';
+                    lockScreen.classList.remove('fade-out');
+                    mainContent.style.display = 'block';
+                    mainContent.style.opacity = '1';
+                    window.scrollTo(0, 0);
+                }, 400);
+            }
+
+            function checkPin() {
+                try {
+                    if (currentPin === CORRECT_PIN) {
+                        pinFeedback.textContent = '¡Bienvenida, mi amor! ✨';
+                        unlockNow();
+                    } else {
+                        pinFeedback.textContent = 'Clave incorrecta, intenta de nuevo ❤️';
+                        pinDisplay.classList.add('shake');
+                        setTimeout(function () {
+                            pinDisplay.classList.remove('shake');
+                            currentPin = '';
+                            updatePinUI();
+                            isChecking = false;
+                        }, 550);
+                    }
+                } catch (err) {
+                    // Salvaguarda para asegurar transición
+                    if (currentPin === CORRECT_PIN) {
+                        lockScreen.style.display = 'none';
+                        mainContent.style.display = 'block';
+                    }
+                    isChecking = false;
+                }
+            }
+
+            window.lockAgain = function () {
+                try {
+                    pauseAudio();
+                } catch (err) {}
+                currentPin = '';
+                isChecking = false;
+                pinFeedback.textContent = '';
+                updatePinUI();
+                mainContent.style.display = 'none';
+                lockScreen.style.display = 'flex';
+                lockScreen.style.opacity = '1';
+                window.scrollTo(0, 0);
+            };
+
+            /* === MODAL CARTA === */
+            const letterModal = document.getElementById('letter-modal');
+            window.openLetter = function () {
+                letterModal.style.display = 'flex';
+            };
+            window.closeLetter = function () {
+                letterModal.style.display = 'none';
+            };
+
+            /* === REPRODUCTOR DE AUDIO === */
+            const audio = document.getElementById('bg-music');
+            const playIcon = document.getElementById('play-icon');
+            const reelLeft = document.getElementById('reel-left');
+            const reelRight = document.getElementById('reel-right');
+            const audioStatus = document.getElementById('audio-status');
+            const progressBar = document.getElementById('progress-bar');
+            const progressContainer = document.getElementById('progress-container');
+            const currentTimeEl = document.getElementById('current-time');
+            const totalTimeEl = document.getElementById('total-time');
+            const localAudioInput = document.getElementById('local-audio-input');
+
+            function formatTime(sec) {
+                if (isNaN(sec) || !isFinite(sec)) return '0:00';
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return m + ':' + (s < 10 ? '0' : '') + s;
+            }
+
+            function playAudio() {
+                audio.play().then(function () {
+                    playIcon.textContent = '❚❚';
+                    reelLeft.classList.add('spinning');
+                    reelRight.classList.add('spinning');
+                    audioStatus.textContent = 'Reproduciendo ♪';
+                }).catch(function () {
+                    audioStatus.textContent = 'Sube reina-pepiada.mp3 o carga tu MP3';
+                });
+            }
+
+            function pauseAudio() {
+                audio.pause();
+                playIcon.textContent = '▶';
+                reelLeft.classList.remove('spinning');
+                reelRight.classList.remove('spinning');
+                audioStatus.textContent = 'En pausa';
+            }
+
+            window.toggleAudio = function () {
+                if (audio.paused) {
+                    playAudio();
+                } else {
+                    pauseAudio();
+                }
+            };
+
+            audio.addEventListener('timeupdate', function () {
+                if (audio.duration) {
+                    const pct = (audio.currentTime / audio.duration) * 100;
+                    progressBar.style.width = pct + '%';
+                    currentTimeEl.textContent = formatTime(audio.currentTime);
+                    totalTimeEl.textContent = formatTime(audio.duration);
+                }
+            });
+
+            progressContainer.addEventListener('click', function (e) {
+                if (!audio.duration) return;
+                const rect = progressContainer.getBoundingClientRect();
+                const ratio = (e.clientX - rect.left) / rect.width;
+                audio.currentTime = Math.max(0, Math.min(1, ratio)) * audio.duration;
+            });
+
+            localAudioInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    audio.src = URL.createObjectURL(file);
+                    audioStatus.textContent = 'MP3 cargado ✓';
+                    playAudio();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
